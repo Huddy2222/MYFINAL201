@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Match Circle Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .game-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+
+        svg {
+            transform: rotate(-90deg);
+        }
+
+        .slice {
+            cursor: pointer;
+        }
+
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup.show {
+            display: flex;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .popup-message {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .popup-message.win {
+            color: #00cc00;
+        }
+
+        .popup-message.lose {
+            color: #cc0000;
+        }
+
+        .popup-btn {
+            padding: 15px 30px;
+            font-size: 20px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .popup-btn:hover {
+            background: #333;
+        }
+
+        .instructions {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .reset-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            font-size: 16px;
+            background: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .reset-btn:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <p>Click the flashing slice to lock in a color. Match all slices to that color to win!</p>
+    </div>
+
+    <div class="game-container">
+        <svg width="500" height="500" viewBox="0 0 500 500">
+            <circle cx="250" cy="250" r="240" fill="none" stroke="white" stroke-width="3"/>
+        </svg>
+    </div>
+
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <div class="popup-message" id="popupMessage"></div>
+            <button class="popup-btn" onclick="closePopupAndReset()">Play Again</button>
+        </div>
+    </div>
+
+    <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+
+    <script>
+        const colors = ['red', 'lightblue', 'green', 'yellow', 'orange', 'purple'];
+        const svg = document.querySelector('svg');
+        const popup = document.getElementById('popup');
+        const popupMessage = document.getElementById('popupMessage');
+        
+        let targetColor = null;
+        let currentSlice = 0;
+        let lockedSlices = new Set();
+        let colorInterval = null;
+        let sliceElements = [];
+
+        function createSlices() {
+            const centerX = 250;
+            const centerY = 250;
+            const radius = 240;
+            const sliceAngle = 360 / 8;
+
+            for (let i = 0; i < 8; i++) {
+                const startAngle = i * sliceAngle;
+                const endAngle = (i + 1) * sliceAngle;
+                
+                const startRad = (startAngle * Math.PI) / 180;
+                const endRad = (endAngle * Math.PI) / 180;
+                
+                const x1 = centerX + radius * Math.cos(startRad);
+                const y1 = centerY + radius * Math.sin(startRad);
+                const x2 = centerX + radius * Math.cos(endRad);
+                const y2 = centerY + radius * Math.sin(endRad);
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                const d = `M ${centerX} ${centerY} L ${x1} ${y1} A ${radius} ${radius} 0 0 1 ${x2} ${y2} Z`;
+                
+                path.setAttribute('d', d);
+                path.setAttribute('fill', 'white');
+                path.setAttribute('stroke', 'black');
+                path.setAttribute('stroke-width', '4');
+                path.classList.add('slice');
+                path.dataset.slice = i;
+                path.style.cursor = 'pointer';
+                
+                path.addEventListener('click', () => handleSliceClick(i));
+                path.addEventListener('mouseenter', (e) => {
+                    e.target.style.opacity = '1';
+                });
+                path.addEventListener('mouseleave', (e) => {
+                    e.target.style.opacity = '1';
+                });
+                
+                svg.appendChild(path);
+                sliceElements.push(path);
+            }
+        }
+
+        function getRandomColor() {
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function getFlipSpeed(sliceIndex) {
+            const speeds = [850, 750, 700, 650, 550, 500, 450, 400];
+            return speeds[sliceIndex];
+        }
+
+        function startColorFlip(sliceIndex) {
+            const slice = sliceElements[sliceIndex];
+            const speed = getFlipSpeed(sliceIndex);
+            
+            if (colorInterval) {
+                clearInterval(colorInterval);
+            }
+            
+            slice.setAttribute('fill', getRandomColor());
+            
+            colorInterval = setInterval(() => {
+                if (!lockedSlices.has(sliceIndex)) {
+                    slice.setAttribute('fill', getRandomColor());
+                }
+            }, speed);
+        }
+
+        function handleSliceClick(sliceIndex) {
+            if (sliceIndex === currentSlice && !lockedSlices.has(sliceIndex)) {
+                // Stop the color flipping immediately
+                clearInterval(colorInterval);
+                
+                // Get the color at the exact moment of click
+                const currentColor = sliceElements[sliceIndex].getAttribute('fill');
+                
+                // Lock in this color
+                lockSlice(sliceIndex, currentColor);
+            }
+        }
+
+        function lockSlice(sliceIndex, color) {
+            lockedSlices.add(sliceIndex);
+            sliceElements[sliceIndex].setAttribute('fill', color);
+            
+            if (targetColor === null) {
+                targetColor = color;
+            }
+            
+            if (color === targetColor) {
+                if (lockedSlices.size === 8) {
+                    showPopup('YAY YOU WIN!', 'win');
+                } else {
+                    currentSlice++;
+                    if (currentSlice < 8) {
+                        startColorFlip(currentSlice);
+                    }
+                }
+            } else {
+                showPopup('WAH WAH TRY AGAIN', 'lose');
+            }
+        }
+
+        function resetGame() {
+            targetColor = null;
+            currentSlice = 0;
+            lockedSlices.clear();
+            
+            clearInterval(colorInterval);
+            
+            sliceElements.forEach(slice => {
+                slice.setAttribute('fill', 'white');
+                slice.style.opacity = '1';
+            });
+            
+            startColorFlip(0);
+        }
+
+        function showPopup(message, type) {
+            popupMessage.textContent = message;
+            popupMessage.className = 'popup-message ' + type;
+            popup.classList.add('show');
+        }
+
+        function closePopupAndReset() {
+            popup.classList.remove('show');
+            resetGame();
+        }
+
+        createSlices();
+        resetGame();
+    </script>
+</body>
+</html>

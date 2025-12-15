@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hudson Werlich - Resume</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #e8e3d3;
+            color: #000;
+            font-family: 'Georgia', serif;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            padding: 60px;
+            background-color: #f5f5dc;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid #d4d0c0;
+            position: relative;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid #000;
+            pointer-events: none;
+        }
+        
+        .header-section {
+            border-bottom: 3px double #000;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 5px;
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #333;
+            letter-spacing: 1px;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #000;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: #000;
+        }
+        
+        .profile-photo {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            object-position: 18% center;
+            border-radius: 50%;
+            margin: 30px auto;
+            display: block;
+            border: 3px solid #000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .job-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .company {
+            font-style: italic;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .company a {
+            color: #333;
+            text-decoration: none;
+            border-bottom: 1px dotted #666;
+            transition: all 0.3s ease;
+        }
+        
+        .company a:hover {
+            color: #000;
+            border-bottom: 1px solid #000;
+        }
+        
+        .dates {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .section-content ul {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .section-content li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .skills-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .skills-list li {
+            background-color: #fff;
+            padding: 10px 18px;
+            border: 1.5px solid #000;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .skills-list li:hover {
+            background-color: #000;
+            color: #fff;
+        }
+        
+        .section-content {
+            margin-bottom: 30px;
+            padding-left: 10px;
+        }
+        
+        section {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="text-center header-section">
+            <h1>HUDSON WERLICH</h1>
+            <p class="subtitle">Marketing Professional</p>
+        </div>
+        
+        <img src="photo.png" alt="Hudson Werlich" class="profile-photo">
+        
+        <section>
+            <h2>Education</h2>
+            <div class="section-content">
+                <div class="job-title">Brigham Young University</div>
+                <div class="company">Bachelor of Science in Marketing</div>
+                <div class="dates">Expected Graduation: 2029</div>
+                <p>Freshman currently pursuing degree in Marketing</p>
+                <ul>
+                    <li>Completed projects utilizing Excel, Tableau, VBA, and website development</li>
+                    <li>Developing expertise in data analysis and digital marketing tools</li>
+                </ul>
+            </div>
+            
+            <div class="section-content">
+                <div class="job-title">American Leadership Academy</div>
+                <div class="company">High School Diploma</div>
+                <div class="dates">Graduated: Arizona</div>
+                <ul>
+                    <li>Basketball Team Leader - demonstrated leadership and teamwork on and off the court</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Work Experience</h2>
+            
+            <div class="section-content">
+                <div class="job-title">Marketing</div>
+                <div class="company"><a href="https://thepicklr.com/" target="_blank">The Picklr</a></div>
+                <div class="dates">2025 - Present</div>
+                <ul>
+                    <li>Drive membership sales through multi-channel outreach including calls, texts, and emails</li>
+                    <li>Conduct marketing research to identify target demographics and growth opportunities</li>
+                </ul>
+            </div>
+            
+            <div class="section-content">
+                <div class="job-title">Front Desk / Assistant Club Coordinator</div>
+                <div class="company"><a href="https://thepicklr.com/location/tempe/" target="_blank">The Picklr Tempe</a></div>
+                <div class="dates">2024 - 2025</div>
+                <ul>
+                    <li>Planned and oversaw company events, ensuring seamless execution and member engagement</li>
+                    <li>Provided exceptional customer service to club members and guests</li>
+                </ul>
+            </div>
+            
+            <div class="section-content">
+                <div class="job-title">Delivery Driver</div>
+                <div class="company">DoorDash</div>
+                <div class="dates">2024 - 2025</div>
+                <ul>
+                    <li>Maintained excellent customer ratings through reliable and timely deliveries</li>
+                </ul>
+            </div>
+            
+            <div class="section-content">
+                <div class="job-title">Warehouse Worker</div>
+                <div class="company"><a href="https://www.raindeck.com/" target="_blank">Raindeck</a></div>
+                <div class="dates">2018 - 2022</div>
+                <ul>
+                    <li>Operated box truck to collect and transport shipments efficiently</li>
+                    <li>Manufactured specific parts and packaged products for shipping</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Skills</h2>
+            <ul class="skills-list">
+                <li>Excel</li>
+                <li>Tableau</li>
+                <li>VBA</li>
+                <li>Website Development</li>
+                <li>Salesforce</li>
+                <li>HubSpot</li>
+                <li>Slack</li>
+                <li>German (C2 Fluent)</li>
+                <li>Customer Relations</li>
+                <li>Leadership</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>Awards & Honors</h2>
+            <div class="section-content">
+                <div class="job-title">Full-Time Missionary</div>
+                <div class="company">The Church of Jesus Christ of Latter-day Saints</div>
+                <div class="dates">2022 - 2024</div>
+                <p>Served in Germany, Austria, and Switzerland. I helped organize and communicated with 170+ missionaries, demonstrating leadership and organizational excellence.</p>
+            </div>
+        </section>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
